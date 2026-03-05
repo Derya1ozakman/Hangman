@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Page</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<div class="container">
+    <div id="image" style="right: 0">
+        <img src="../man/mistake0.png" alt="" height="250" width="250"/>
+    </div>
+
+    <div style="margin-right:40px;">
+        <p id="word" style="font-size:30px;margin-bottom:0;margin-top:0;"></p>
+        <br>
+
+        <div>
+            <p style="display:inline-block;color:red;font-size:20px;">
+                Hatalı Tahminler:
+            </p>
+
+            <p id="hataliHarfler" style="display:inline-block;font-size:20px;"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    const word = localStorage.getItem("word").toUpperCase();
+    let look = Array(word.length).fill("-");
+    let hataliHarfler = [];
+    let hataSayisi = 0;
+    let oyunBitti = false;
+
+    document.getElementById("word").textContent = look.join(" ");
+
+    function harfGirilen(harf){
+
+        if(oyunBitti) return;
+
+        harf = harf.toLocaleUpperCase("tr-TR");
+
+        if(word.includes(harf)){
+            dogruHarf(harf);
+        }
+        else{
+            yanlisHarf(harf);
+        }
+    }
+
+    function dogruHarf(harf){
+
+        for(let i=0;i<word.length;i++){
+            if(word[i] === harf){
+                look[i] = harf;
+            }
+        }
+
+        document.getElementById("word").textContent = look.join(" ");
+
+        if(!look.includes("-")){
+            oyunBitti = true;
+            window.location.href = "win.html";
+        }
+    }
+
+    function yanlisHarf(harf){
+
+        if(hataliHarfler.includes(harf)) return;
+
+        hataliHarfler.push(harf);
+        hataSayisi++;
+
+        document.getElementById("hataliHarfler").textContent = hataliHarfler.join(" ");
+
+        adamCiz();
+
+        if(hataSayisi >= 6){
+            oyunBitti = true;
+
+            setTimeout(function(){
+                window.location.href = "lose.html";
+            },2000);
+        }
+    }
+
+    function adamCiz(){
+
+        const image = document.querySelector("#image img");
+        image.src = `../man/mistake${hataSayisi}.png`;
+
+    }
+
+    document.addEventListener("keydown",function(e){
+
+        if(oyunBitti) return;
+
+        let harf = e.key;
+
+        if(harf.match(/[a-zA-ZÇĞÖŞÜçğıöşü]/)){
+            harfGirilen(harf);
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

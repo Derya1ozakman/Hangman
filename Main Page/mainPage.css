@@ -1,0 +1,68 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(60deg, #e73c7e, #23a6d5, #23d5ab, #ee7752);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 50%;
+    }
+}
+
+#options {
+    display: inline-block;
+    justify-content: center;
+    align-items: center;
+    margin-left: 30px;
+}
+
+.buttons {
+    border-radius: 30px;
+    width: 250px;
+    height: 35px;
+    display: flex;
+    left: 100px;
+    justify-content: center;
+    align-items: center;
+    background-color: pink;
+    border-color: deeppink;
+    border-style: dashed;
+    color: rebeccapurple;
+    font-size: 20px;
+}
+
+#optionsPage {
+    width: 600px;
+    height: 300px;
+    background-color: bisque;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+}
+
+
+
